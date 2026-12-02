@@ -101,15 +101,10 @@ Application::execute(const dataobj_t& cmd_data)
     dataobj_t payload = addressed.data;
 
     if (payload.contains("reload_configuration")) {
-      auto reload_conf = payload["reload_configuration"].get<bool>();
-      if (reload_conf) {
-	std::string confspec = "";
-	if (payload.contains("confspec")) {
-	  confspec = payload["confspec"];
-	}
-	get_config_manager()->reload(confspec);
-	m_mod_mgr.reload(*dynamic_cast<OpMonManager*>(this));
-      }
+      auto params = payload["reload_configuration"];
+      auto confspec = params["confspec"].get<std::string>();
+      get_config_manager()->reload(confspec);
+      m_mod_mgr.reload(*dynamic_cast<OpMonManager*>(this));
     }
     break;
   } // loop over moduless
